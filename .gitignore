@@ -1,0 +1,118 @@
+# ============================
+# 보안 / 비밀정보
+# ============================
+# 실제 .env 파일 제외 (모든 경로)
+.env
+.env.*
+!.env.example
+
+# 99_Secrets 폴더 전체 기본 제외
+99_Secrets/*
+# env_examples 폴더는 디렉토리 자체만 허용, 내부는 .env.example만 허용
+!99_Secrets/env_examples/
+99_Secrets/env_examples/**
+!99_Secrets/env_examples/.env.example
+# 99_Secrets 루트의 .md 파일만 허용 (README, policy, template)
+!99_Secrets/*.md
+# DO_NOT_UPLOAD 내부 이중 보호 (99_Secrets/* 로 이미 제외되지만 명시)
+99_Secrets/DO_NOT_UPLOAD/**
+
+# ============================
+# 보안 키 / 인증서 파일
+# ============================
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+
+# ============================
+# 로그 (06_Logs 전체 제외, 폴더 구조만 유지)
+# ============================
+06_Logs/**
+!06_Logs/*/
+!06_Logs/README.md
+!06_Logs/*/.gitkeep
+
+# ============================
+# 일반 로그 / 임시 파일
+# ============================
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# ============================
+# Python
+# ============================
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+*.pyo
+
+# ============================
+# Node.js
+# ============================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp/
+.pnp.js
+
+# ============================
+# 데이터베이스
+# ============================
+*.sqlite
+*.sqlite3
+*.db
+
+# ============================
+# OS / 시스템 파일
+# ============================
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ============================
+# IDE / 에디터
+# ============================
+.vscode/settings.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ============================
+# 대용량 데이터 (의료/연구)
+# ============================
+*.nii
+*.nii.gz
+*.dcm
+*.dicom
+00_Inbox/PDFs/*.pdf
+00_Inbox/Images/*
+
+# ============================
+# 빌드 산출물
+# ============================
+out/
+
+# ============================
+# 빈 폴더 보존 (.gitkeep 전역 허용)
+# ============================
+!.gitkeep
